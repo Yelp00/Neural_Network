@@ -21,4 +21,4 @@ Python 3 and NumPy.
 ## Next steps
 - Test on a new dataset with a train/test split
 - Add an accuracy metric
-- Add more loss functions and activation functions
+- Add more activation functions
