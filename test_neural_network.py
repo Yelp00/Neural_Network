@@ -14,7 +14,7 @@ np.random.seed(3)
 model = Neural_network([
     Layer(2, 4, Sigmoid()),
     Layer(4, 1, Sigmoid()),
-], 1,)
+], 1)
 
 model.train(X,y_xor,2000)
 print(model.test(X))
