@@ -5,7 +5,6 @@ Implementing a neural network from scratch in Python using NumPy to understand f
 ## Features
 - Dense layers with forward and backward propagation
 - Sigmoid and ReLU activations
-- Mean squared error loss (scaled by 1/2)
 - Full-batch gradient descent
 
 ## Project structure
