@@ -36,8 +36,8 @@ class Huber:
         diff = self.y_pred - self.y
         step = np.where(np.abs(diff) <= self.delta, diff, self.delta * np.sign(diff))
         return step / self.y.shape[0]
-
-
+    
+    
 class BinaryCrossEntropy:
     def __init__(self, eps=1e-12):
         self.eps = eps
@@ -59,6 +59,9 @@ class CategoricalCrossEntropy:
         return -np.mean(np.sum(self.y * np.log(self.p), axis=1))
 
     def grad(self, y, y_pred):
-        self.y = y
+        if y.ndim == 1:
+            self.y = np.eye(y_pred.shape[1])[y]
+        else:
+            self.y = y
         self.p = np.clip(y_pred, self.eps, 1.0 - self.eps)
         return -(self.y / self.p) / self.y.shape[0]

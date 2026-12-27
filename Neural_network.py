@@ -1,31 +1,38 @@
 import numpy as np
-from Loss_functions import BinaryCrossEntropy
+from Loss_functions import BinaryCrossEntropy, CategoricalCrossEntropy
+
 class Neural_network:
-    def __init__(self,layers:list, lr, loss_function=None):
+    def __init__(self,layers:list, lr, loss_function=BinaryCrossEntropy):
         self.layers = layers
         self.lr = lr
-        if loss_function is None:
-            self.loss_function = BinaryCrossEntropy() 
-        else:
-            self.loss_function = loss_function()
-        
-    def train(self, X_train, y, epochs):
-        y = y.reshape(-1,1)
+        self.loss_function = loss_function() if isinstance(loss_function, type) else loss_function
+                    
+    def train(self, X_train, y, epochs, batch_size=32):
         for e in range(epochs):
-            out = X_train
-            for layer in self.layers:
-                out = layer.forward(out)
-            if e == 0:
-                continue
-            else:
-                if (e) % 100 == 0:
-                    loss = self.loss_function.formula()
-                    print(f"Epoca: {e} | error: {loss:.4f}")
-#########   
-            grad = self.loss_function.grad(y,out)
-#########
-            for layer in reversed(self.layers):
-                grad = layer.backward(self.lr, grad)
+            idx = np.random.permutation(len(X_train))
+            X_shuf = X_train[idx]
+            y_shuf = y[idx]
+
+            loss_sum = 0.0
+            steps = 0
+            for start in range(0, len(X_train), batch_size):
+                xb = X_shuf[start:start + batch_size]
+                yb = y_shuf[start:start + batch_size]
+                out = xb
+                
+                for layer in self.layers:
+                    out = layer.forward(out)
+                if not isinstance(self.loss_function, CategoricalCrossEntropy):
+                    assert yb.shape == out.shape, f"y={yb.shape}, out={out.shape}"
+                
+                grad = self.loss_function.grad(yb, out)
+                loss_sum += self.loss_function.formula()
+                steps += 1
+
+                for layer in reversed(self.layers):
+                    grad = layer.backward(self.lr, grad)
+
+            print(f"Epoca: {e} | error: {loss_sum / steps:.4f}")        
                 
     def test(self,X_test):
         pred = X_test

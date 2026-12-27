@@ -1,11 +1,12 @@
 import numpy as np
+from Activations_functions import Sigmoid
 
 class Layer:
-    def __init__(self, n_in, n_out, activation):
+    def __init__(self, n_in, n_out, activation = Sigmoid):
         self.w = np.random.randn(n_in, n_out)
         self.b = np.zeros((1, n_out))
-        self.activation = activation
-        
+        self.activation = activation() if isinstance(activation, type) else activation
+                
     def forward(self, X):
         self.input = X
         self.z = X @ self.w + self.b

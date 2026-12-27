@@ -1,23 +1,27 @@
 # Neural Network from Scratch
 
-Implementing a neural network from scratch in Python using NumPy to understand forward propagation, loss functions, backpropagation, and gradient descent.
+A neural network built from scratch in Python with NumPy to understand forward propagation, loss functions, backpropagation, and gradient descent.
 
 ## Features
 - Dense layers with forward and backward propagation
-- Sigmoid and ReLU activations
-- Full-batch gradient descent
+- Activations: Sigmoid, ReLu, Softmax
+- Losses: MSE, MAE, Huber, Binary Cross-Entropy, Categorical Cross-Entropy
+- Mini-batch gradient descent
 
 ## Project structure
 - `Layers.py`: dense layer
-- `Activations_functions.py`: Sigmoid and ReLU
+- `Activations_functions.py`: activation functions
+- `Loss_functions.py`: loss functions
 - `Neural_network.py`: training and prediction
-- `Test_1.py`: XOR example using `Neural_network`
-- `Test.py`: XOR example with a manual training loop
+- `test_manual_gates.py`: XOR and OR with a manual training loop
+- `test_neural_network.py`: XOR using `Neural_network`
+- `test_cce.py`: MNIST digit classification
 
 ## Requirements
-Python 3 and NumPy.
+Python 3 and the packages in `requirements.txt`. Keras and TensorFlow are only needed to load MNIST; the network itself uses NumPy.
+
+## Results
+MNIST test accuracy: **92.19%** (784-128-10, ReLU and Softmax, lr = 0.05, batch size 128, 15 epochs)
 
 ## Next steps
-- Test on a new dataset with a train/test split
-- Add an accuracy metric
-- Add more activation functions
+- Try other weight initializations

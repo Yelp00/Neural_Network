@@ -3,7 +3,8 @@ from Activations_functions import Sigmoid
 from Loss_functions import BinaryCrossEntropy
 import numpy as np
 
-np.random.seed(42)
+seed = 3
+np.random.seed(seed)
 
 X = np.array([[0,0],
             [0,1],
@@ -12,13 +13,14 @@ X = np.array([[0,0],
 y_xor = np.array([[0], [1], [1], [0]])
 y_or = np.array([[0], [1], [1], [1]])
 
-layers = [
-    Layer(2, 4, Sigmoid()),
-    Layer(4, 1, Sigmoid()),
-]
 
 loss_f = BinaryCrossEntropy()
 for y in [y_xor, y_or]:
+    layers = [
+    Layer(2, 4, Sigmoid()),
+    Layer(4, 1, Sigmoid()),
+]
+    
     for _ in range(10000):
         out = X
         for layer in layers:
@@ -33,5 +35,4 @@ for y in [y_xor, y_or]:
     for layer in layers:
         pred = layer.forward(pred)
 
-    print(pred)
     print((pred > 0.5).astype(int))
